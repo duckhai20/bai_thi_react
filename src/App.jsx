@@ -46,32 +46,43 @@ const initialEmployees = [
     department: "Phát triển sản phẩm",
     startDate: "2023-05-01",
   },
+  {
+    id: 6,
+    fullName: "Hoàng Văn F",
+    email: "hoangf@example.com",
+    position: "Kiểm toán viên",
+    department: "Tài chính", // Thêm phòng ban mới
+    startDate: "2022-11-20",
+  },
+];
+
+// Danh sách phòng ban tĩnh (cố định)
+const staticDepartments = [
+  "Tất cả",
+  "Phát triển sản phẩm",
+  "Quản lý",
+  "Marketing",
+  "Kinh doanh",
+  "Tài chính",
+  "Hành chính nhân sự", // Thêm các phòng ban khác nếu cần
 ];
 
 function App() {
-  // State quản lý danh sách nhân viên
   const [employees, setEmployees] = useState(initialEmployees);
-  // State lưu trữ phòng ban đang được chọn để lọc
   const [selectedDepartment, setSelectedDepartment] = useState("");
-  // State lưu trữ nhân viên đang được chỉnh sửa (null nếu không có)
   const [employeeToEdit, setEmployeeToEdit] = useState(null);
-  // State lưu trữ nhân viên cần xác nhận xóa (null nếu không có hộp thoại mở)
   const [employeeToDelete, setEmployeeToDelete] = useState(null);
+  // State cho chuỗi tìm kiếm
+  const [searchTerm, setSearchTerm] = useState("");
+  // State cho thứ tự sắp xếp: 'asc' (tăng dần), 'desc' (giảm dần), '' (không sắp xếp)
+  const [sortOrder, setSortOrder] = useState(""); // Mặc định không sắp xếp
 
-  // Hàm để thêm nhân viên mới vào danh sách
+  // Hàm để thêm nhân viên mới
   const handleAddEmployee = (employeeData) => {
-    // Tìm ID lớn nhất hiện có. Nếu danh sách rỗng, bắt đầu từ 0.
     const maxId =
       employees.length > 0 ? Math.max(...employees.map((emp) => emp.id)) : 0;
-    // ID mới sẽ bằng maxId + 1
     const newId = maxId + 1;
-
-    const newEmployee = {
-      id: newId,
-      ...employeeData, // Lấy các dữ liệu còn lại từ form
-    };
-
-    // Cập nhật state employees bằng cách thêm nhân viên mới
+    const newEmployee = { id: newId, ...employeeData };
     setEmployees((prevEmployees) => [...prevEmployees, newEmployee]);
   };
 
@@ -79,66 +90,96 @@ function App() {
   const handleUpdateEmployee = (updatedEmployee) => {
     setEmployees((prevEmployees) =>
       prevEmployees.map((emp) =>
-        // Tìm nhân viên theo ID và thay thế bằng thông tin đã cập nhật
         emp.id === updatedEmployee.id ? updatedEmployee : emp
       )
     );
-    // Sau khi cập nhật, thoát khỏi chế độ chỉnh sửa
     setEmployeeToEdit(null);
   };
 
-  // Hàm được gọi khi nhấn nút "Sửa" trong EmployeeList
+  // Hàm được gọi khi nhấn nút "Sửa"
   const handleEdit = (employee) => {
-    setEmployeeToEdit(employee); // Lưu nhân viên cần sửa vào state
-    setEmployeeToDelete(null); // Đảm bảo không có hộp thoại xóa nào đang mở khi sửa
+    setEmployeeToEdit(employee);
+    setEmployeeToDelete(null); // Đảm bảo không có hộp thoại xóa nào đang mở
   };
 
-  // Hàm được gọi khi nhấn nút "Xóa" trong EmployeeList
+  // Hàm được gọi khi nhấn nút "Xóa"
   const handleDelete = (employee) => {
-    setEmployeeToDelete(employee); // Lưu nhân viên cần xóa để hiển thị hộp thoại xác nhận
-    setEmployeeToEdit(null); // Đảm bảo không ở chế độ chỉnh sửa khi yêu cầu xóa
+    setEmployeeToDelete(employee);
+    setEmployeeToEdit(null); // Đảm bảo không ở chế độ chỉnh sửa khi xóa
   };
 
-  // Hàm xác nhận xóa (khi người dùng nhấn "Xác nhận" trong hộp thoại)
+  // Hàm xác nhận xóa
   const confirmDelete = () => {
     if (employeeToDelete) {
       setEmployees((prevEmployees) =>
         prevEmployees.filter((emp) => emp.id !== employeeToDelete.id)
       );
-      setEmployeeToDelete(null); // Đóng hộp thoại xác nhận sau khi xóa
+      setEmployeeToDelete(null);
     }
   };
 
-  // Hàm hủy xóa (khi người dùng nhấn "Hủy bỏ" trong hộp thoại)
+  // Hàm hủy xóa
   const cancelDelete = () => {
-    setEmployeeToDelete(null); // Đóng hộp thoại xác nhận mà không xóa
+    setEmployeeToDelete(null);
   };
 
-  // Hàm được gọi khi nhấn nút "Hủy" trong EmployeeForm
+  // Hàm hủy chỉnh sửa
   const handleCancelEdit = () => {
-    setEmployeeToEdit(null); // Thoát khỏi chế độ chỉnh sửa
+    setEmployeeToEdit(null);
   };
 
-  // Lấy danh sách các phòng ban duy nhất từ dữ liệu nhân viên hiện tại
-  // Dùng useMemo để tối ưu, chỉ tính toán lại khi danh sách employees thay đổi
-  const uniqueDepartments = useMemo(() => {
-    const departments = employees.map((emp) => emp.department);
-    // Thêm 'Tất cả' vào đầu danh sách và loại bỏ các giá trị trùng lặp
-    return ["Tất cả", ...new Set(departments)];
-  }, [employees]);
+  // --- Logic Tìm kiếm và Sắp xếp ---
 
-  // Lọc danh sách nhân viên dựa trên phòng ban được chọn
-  // Dùng useMemo để tối ưu, chỉ lọc lại khi employees hoặc selectedDepartment thay đổi
-  const filteredEmployees = useMemo(() => {
-    if (selectedDepartment === "" || selectedDepartment === "Tất cả") {
-      return employees; // Hiển thị tất cả nếu không có lọc hoặc chọn "Tất cả"
+  // Lọc và sắp xếp danh sách nhân viên
+  const processedEmployees = useMemo(() => {
+    let currentEmployees = [...employees]; // Tạo bản sao để tránh thay đổi trực tiếp state
+
+    // 1. Lọc theo phòng ban
+    if (selectedDepartment !== "" && selectedDepartment !== "Tất cả") {
+      currentEmployees = currentEmployees.filter(
+        (employee) => employee.department === selectedDepartment
+      );
     }
-    return employees.filter(
-      (employee) => employee.department === selectedDepartment
-    );
-  }, [employees, selectedDepartment]);
 
-  // Hàm xử lý khi giá trị dropdown lọc phòng ban thay đổi
+    // 2. Tìm kiếm theo tên hoặc email
+    if (searchTerm.trim() !== "") {
+      const lowerCaseSearchTerm = searchTerm.trim().toLowerCase();
+      currentEmployees = currentEmployees.filter(
+        (employee) =>
+          employee.fullName.toLowerCase().includes(lowerCaseSearchTerm) ||
+          employee.email.toLowerCase().includes(lowerCaseSearchTerm)
+      );
+    }
+
+    // 3. Sắp xếp theo ngày vào làm
+    if (sortOrder !== "") {
+      currentEmployees.sort((a, b) => {
+        const dateA = new Date(a.startDate);
+        const dateB = new Date(b.startDate);
+
+        if (sortOrder === "asc") {
+          return dateA.getTime() - dateB.getTime(); // Tăng dần
+        } else {
+          // sortOrder === 'desc'
+          return dateB.getTime() - dateA.getTime(); // Giảm dần
+        }
+      });
+    }
+
+    return currentEmployees;
+  }, [employees, selectedDepartment, searchTerm, sortOrder]); // Dependencies
+
+  // Hàm xử lý thay đổi ô tìm kiếm
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  // Hàm xử lý thay đổi thứ tự sắp xếp
+  const handleSortChange = (order) => {
+    setSortOrder(order);
+  };
+
+  // Hàm xử lý thay đổi dropdown phòng ban tĩnh
   const handleDepartmentChange = (event) => {
     setSelectedDepartment(event.target.value);
   };
@@ -146,37 +187,78 @@ function App() {
   return (
     <div className="App">
       <h1>Hệ Thống Quản Lý Nhân Sự</h1>
-      {/* Component EmployeeForm: cho phép thêm mới hoặc chỉnh sửa nhân viên */}
+
       <EmployeeForm
-        onAddEmployee={handleAddEmployee} // Prop để thêm nhân viên mới
-        currentEmployee={employeeToEdit} // Prop để truyền dữ liệu nhân viên cần sửa
-        onUpdateEmployee={handleUpdateEmployee} // Prop để cập nhật nhân viên
-        onCancelEdit={handleCancelEdit} // Prop để hủy chế độ chỉnh sửa
+        onAddEmployee={handleAddEmployee}
+        currentEmployee={employeeToEdit}
+        onUpdateEmployee={handleUpdateEmployee}
+        onCancelEdit={handleCancelEdit}
       />
-      <hr style={{ margin: "30px 0", borderColor: "#eee" }} />{" "}
-      {/* Đường phân cách */}
-      {/* Bộ lọc theo phòng ban */}
-      <div className="filter-controls">
-        <label htmlFor="department-select">Lọc theo phòng ban:</label>
-        <select
-          id="department-select"
-          value={selectedDepartment}
-          onChange={handleDepartmentChange}
-        >
-          {uniqueDepartments.map((dept) => (
-            <option key={dept} value={dept === "Tất cả" ? "" : dept}>
-              {dept}
-            </option>
-          ))}
-        </select>
+
+      <hr className="divider" />
+
+      {/* Control Panel cho tìm kiếm, lọc, sắp xếp */}
+      <div className="control-panel">
+        {/* Tìm kiếm */}
+        <div className="search-filter-group">
+          <label htmlFor="search-input">Tìm kiếm:</label>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Theo tên hoặc Email..."
+            value={searchTerm}
+            onChange={handleSearchChange}
+          />
+        </div>
+
+        {/* Lọc theo phòng ban tĩnh */}
+        <div className="search-filter-group">
+          <label htmlFor="department-select">Phòng ban:</label>
+          <select
+            id="department-select"
+            value={selectedDepartment}
+            onChange={handleDepartmentChange}
+          >
+            {staticDepartments.map((dept) => (
+              <option key={dept} value={dept === "Tất cả" ? "" : dept}>
+                {dept}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {/* Sắp xếp */}
+        <div className="sort-group">
+          <label>Sắp xếp theo Ngày vào làm:</label>
+          <button
+            className={`sort-button ${sortOrder === "asc" ? "active" : ""}`}
+            onClick={() => handleSortChange("asc")}
+          >
+            Tăng dần
+          </button>
+          <button
+            className={`sort-button ${sortOrder === "desc" ? "active" : ""}`}
+            onClick={() => handleSortChange("desc")}
+          >
+            Giảm dần
+          </button>
+          {sortOrder !== "" && ( // Nút "Clear" chỉ hiện khi đang sắp xếp
+            <button
+              className="sort-button clear-sort"
+              onClick={() => handleSortChange("")}
+            >
+              Xóa sắp xếp
+            </button>
+          )}
+        </div>
       </div>
-      {/* Component EmployeeList: hiển thị danh sách nhân viên đã lọc */}
+
       <EmployeeList
-        employees={filteredEmployees} // Truyền danh sách nhân viên đã lọc
-        onEdit={handleEdit} // Truyền hàm xử lý khi nhấn nút sửa
-        onDelete={handleDelete} // Truyền hàm xử lý khi nhấn nút xóa
+        employees={processedEmployees}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
       />
-      {/* Hiển thị hộp thoại xác nhận xóa nếu employeeToDelete có giá trị */}
+
       {employeeToDelete && (
         <DeleteConfirmation
           message={`Bạn có chắc chắn muốn xóa nhân viên "${employeeToDelete.fullName}"?`}

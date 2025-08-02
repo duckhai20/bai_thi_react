@@ -1,16 +1,22 @@
 import React from "react";
-import "./DeleteConfirmation.css"; // Sẽ tạo file CSS này sau
+import "./DeleteConfirmation.css"; // Import file CSS riêng cho hộp thoại xác nhận
 
 // Component nhận các props:
-// - message: Nội dung tin nhắn xác nhận
-// - onConfirm: Hàm được gọi khi người dùng xác nhận xóa
-// - onCancel: Hàm được gọi khi người dùng hủy bỏ
+// - message: Nội dung tin nhắn xác nhận sẽ hiển thị
+// - onConfirm: Hàm được gọi khi người dùng nhấn nút "Xác nhận"
+// - onCancel: Hàm được gọi khi người dùng nhấn nút "Hủy bỏ"
 const DeleteConfirmation = ({ message, onConfirm, onCancel }) => {
   return (
     <div className="confirmation-overlay">
+      {" "}
+      {/* Lớp phủ toàn màn hình */}
       <div className="confirmation-dialog">
-        <p>{message}</p>
+        {" "}
+        {/* Hộp thoại xác nhận */}
+        <p>{message}</p> {/* Hiển thị tin nhắn xác nhận */}
         <div className="confirmation-actions">
+          {" "}
+          {/* Chứa các nút thao tác */}
           <button className="confirm-button" onClick={onConfirm}>
             Xác nhận
           </button>

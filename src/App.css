@@ -1,42 +1,150 @@
+/* src/App.css */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
+  max-width: 1280px; /* Giới hạn chiều rộng tối đa của ứng dụng */
+  margin: 0 auto; /* Căn giữa ứng dụng trên màn hình */
   padding: 2rem;
-  text-align: center;
+  text-align: center; /* Căn giữa nội dung văn bản mặc định */
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.App {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Font chữ thân thiện */
+  color: #333; /* Màu chữ chính */
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.App h1 {
+  font-size: 2.5em;
+  color: #0056b3; /* Màu xanh đậm cho tiêu đề chính */
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ cho tiêu đề */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* Đường phân cách */
+.divider {
+  margin: 30px 0;
+  border: none;
+  border-top: 1px solid #eee;
 }
 
-.card {
-  padding: 2em;
+/* --- Control Panel (Tìm kiếm, Lọc, Sắp xếp) --- */
+.control-panel {
+  display: flex;
+  flex-wrap: wrap; /* Cho phép xuống dòng trên màn hình nhỏ */
+  justify-content: center;
+  gap: 20px; /* Khoảng cách giữa các nhóm điều khiển */
+  margin-bottom: 25px;
+  padding: 15px;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  align-items: flex-start; /* Căn trên cùng */
 }
 
-.read-the-docs {
-  color: #888;
+.search-filter-group,
+.sort-group {
+  display: flex;
+  flex-direction: column; /* Xếp các phần tử theo cột */
+  align-items: flex-start; /* Căn trái nội dung trong nhóm */
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.search-filter-group label,
+.sort-group label {
+  font-size: 1em;
+  font-weight: bold;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+/* Input tìm kiếm */
+.search-filter-group input[type="text"] {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 1em;
+  width: 200px; /* Chiều rộng cố định */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-filter-group input[type="text"]::placeholder {
+  color: #6c757d;
+}
+
+.search-filter-group input[type="text"]:focus {
+  border-color: #80bdff;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Select lọc phòng ban */
+.search-filter-group select {
+  padding: 8px 12px;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  background-color: #fff;
+  font-size: 1em;
+  color: #495057;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 180px; /* Chiều rộng tối thiểu cho dropdown */
+}
+
+.search-filter-group select:focus {
+  border-color: #80bdff;
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Nhóm nút sắp xếp */
+.sort-group {
+  flex-direction: row; /* Các nút sắp xếp nằm trên một hàng */
+  align-items: center; /* Căn giữa theo chiều dọc */
+  gap: 10px; /* Khoảng cách giữa các nút */
+}
+
+.sort-group label {
+  margin-bottom: 0; /* Bỏ margin bottom khi là hàng ngang */
+  margin-right: 5px; /* Khoảng cách với nút đầu tiên */
+}
+
+.sort-button {
+  padding: 8px 15px;
+  border: 1px solid #007bff;
+  border-radius: 5px;
+  background-color: #fff;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sort-button.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.sort-button:hover:not(.active) {
+  background-color: #e6f2ff;
+  border-color: #0056b3;
+  color: #0056b3;
+}
+
+.sort-button.active:hover {
+  background-color: #0056b3;
+}
+
+.sort-button.clear-sort {
+  background-color: #f0f0f0;
+  color: #6c757d;
+  border-color: #6c757d;
+}
+
+.sort-button.clear-sort:hover {
+  background-color: #e0e0e0;
+  border-color: #5a6268;
+  color: #5a6268;
 }

@@ -45,15 +45,11 @@
   cursor: pointer;
   font-size: 0.85em;
   transition: background-color 0.2s ease;
+  margin-right: 8px; /* Khoảng cách giữa nút Sửa và Xóa */
 }
 
 .employee-list-container .edit-button:hover {
   background-color: #0056b3;
-}
-/* ... (CSS hiện có cho nút edit) ... */
-
-.employee-list-container .edit-button {
-    margin-right: 8px; /* Thêm khoảng cách giữa nút Sửa và Xóa */
 }
 
 /* Style cho nút xóa */
