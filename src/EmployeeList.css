@@ -1,0 +1,73 @@
+.employee-list-container {
+  margin: 20px;
+  overflow-x: auto; /* Cho phép cuộn ngang nếu bảng quá rộng trên màn hình nhỏ */
+}
+
+.employee-list-container table {
+  width: 100%;
+  border-collapse: collapse; /* Gộp các đường viền của ô */
+  margin-top: 20px;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Thêm đổ bóng nhẹ */
+  background-color: #fff; /* Nền trắng cho bảng */
+}
+
+.employee-list-container th,
+.employee-list-container td {
+  border: 1px solid #ddd; /* Viền các ô */
+  padding: 10px; /* Khoảng cách nội dung và viền */
+  text-align: left; /* Căn lề trái cho text */
+}
+
+.employee-list-container th {
+  background-color: #f2f2f2; /* Nền xám nhạt cho tiêu đề cột */
+  color: #333; /* Màu chữ đậm */
+  font-weight: bold;
+  text-transform: uppercase; /* Chữ hoa cho tiêu đề */
+  font-size: 0.9em;
+}
+
+.employee-list-container tr:nth-child(even) {
+  background-color: #f9f9f9; /* Màu nền xen kẽ cho các hàng */
+}
+
+.employee-list-container tr:hover {
+  background-color: #f1f1f1; /* Màu nền khi rê chuột qua hàng */
+}
+
+/* Style cho nút sửa */
+.employee-list-container .edit-button {
+  background-color: #007bff; /* Màu xanh dương */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.2s ease;
+}
+
+.employee-list-container .edit-button:hover {
+  background-color: #0056b3;
+}
+/* ... (CSS hiện có cho nút edit) ... */
+
+.employee-list-container .edit-button {
+    margin-right: 8px; /* Thêm khoảng cách giữa nút Sửa và Xóa */
+}
+
+/* Style cho nút xóa */
+.employee-list-container .delete-button {
+  background-color: #dc3545; /* Màu đỏ */
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85em;
+  transition: background-color 0.2s ease;
+}
+
+.employee-list-container .delete-button:hover {
+  background-color: #c82333;
+}

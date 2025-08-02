@@ -1,0 +1,86 @@
+.employee-form-container {
+  background-color: #f9f9f9;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng mạnh hơn một chút */
+  margin: 20px auto; /* Căn giữa và có khoảng cách */
+  max-width: 550px; /* Giới hạn chiều rộng form */
+  border: 1px solid #e0e0e0; /* Viền nhẹ */
+}
+
+.employee-form-container h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+.employee-form-container .form-group {
+  margin-bottom: 18px; /* Tăng khoảng cách giữa các nhóm form */
+}
+
+.employee-form-container label {
+  display: block;
+  margin-bottom: 7px; /* Tăng khoảng cách giữa label và input */
+  font-weight: bold;
+  color: #555;
+  font-size: 1em;
+}
+
+.employee-form-container input[type="text"],
+.employee-form-container input[type="email"],
+.employee-form-container input[type="date"] {
+  width: calc(100% - 20px); /* Đảm bảo padding không làm tràn width */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px; /* Bo tròn hơn một chút */
+  font-size: 1rem;
+  box-sizing: border-box; /* Tính padding và border vào trong width */
+}
+
+.employee-form-container input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Hiệu ứng focus rõ ràng hơn */
+}
+
+.employee-form-container button[type="submit"],
+.employee-form-container .cancel-button {
+  width: 100%;
+  padding: 12px 15px; /* Tăng padding nút */
+  font-size: 1.15rem; /* Tăng kích thước chữ nút */
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease; /* Thêm hiệu ứng transform */
+  border-radius: 5px;
+  border: none;
+}
+
+.employee-form-container button[type="submit"] {
+  background-color: #28a745; /* Màu xanh lá cây cho submit */
+  color: white;
+  margin-bottom: 10px;
+}
+
+.employee-form-container button[type="submit"]:hover {
+  background-color: #218838;
+  transform: translateY(-1px); /* Hiệu ứng nhấn nhẹ */
+}
+
+.employee-form-container .cancel-button {
+  background-color: #6c757d; /* Màu xám cho hủy */
+  color: white;
+}
+
+.employee-form-container .cancel-button:hover {
+  background-color: #5a6268;
+  transform: translateY(-1px);
+}
+
+.error-message {
+  color: #dc3545; /* Màu đỏ sẫm cho lỗi */
+  font-size: 0.875em; /* Kích thước chữ lỗi */
+  margin-top: 5px;
+  margin-bottom: 0;
+  font-weight: 500;
+}
