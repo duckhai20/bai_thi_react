@@ -1,13 +1,11 @@
-import { useState, useEffect, useMemo } from "react"; // Import useEffect
+import { useState, useEffect, useMemo } from "react";
 import "./App.css";
 import EmployeeList from "./EmployeeList";
 import EmployeeForm from "./EmployeeForm";
 import DeleteConfirmation from "./DeleteConfirmation";
 
-// Định nghĩa base URL của Mock API
 const API_BASE_URL = "http://localhost:3001";
 
-// Danh sách phòng ban tĩnh (cố định)
 const staticDepartments = [
   "Tất cả",
   "Phát triển sản phẩm",
@@ -19,16 +17,15 @@ const staticDepartments = [
 ];
 
 function App() {
-  const [employees, setEmployees] = useState([]); // Bắt đầu với mảng rỗng
+  const [employees, setEmployees] = useState([]);
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [employeeToEdit, setEmployeeToEdit] = useState(null);
   const [employeeToDelete, setEmployeeToDelete] = useState(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortOrder, setSortOrder] = useState("");
-  const [loading, setLoading] = useState(true); // State để theo dõi trạng thái tải dữ liệu
-  const [error, setError] = useState(null); // State để theo dõi lỗi API
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // --- useEffect để tải dữ liệu khi component được mount ---
   useEffect(() => {
     const fetchEmployees = async () => {
       setLoading(true);
@@ -49,9 +46,8 @@ function App() {
     };
 
     fetchEmployees();
-  }, []); // Mảng rỗng đảm bảo chỉ chạy một lần khi component mount
+  }, []);
 
-  // --- Hàm thêm nhân viên ---
   const handleAddEmployee = async (employeeData) => {
     try {
       const response = await fetch(`${API_BASE_URL}/employees`, {
@@ -59,7 +55,7 @@ function App() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(employeeData), // Gửi dữ liệu nhân viên (JSON Server sẽ tự tạo ID)
+        body: JSON.stringify(employeeData),
       });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -72,13 +68,12 @@ function App() {
     }
   };
 
-  // --- Hàm cập nhật nhân viên ---
   const handleUpdateEmployee = async (updatedEmployee) => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/employees/${updatedEmployee.id}`,
         {
-          method: "PUT", // Hoặc PATCH nếu bạn chỉ muốn cập nhật một phần
+          method: "PUT",
           headers: {
             "Content-Type": "application/json",
           },
@@ -88,7 +83,7 @@ function App() {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      const data = await response.json(); // Data trả về là nhân viên đã cập nhật
+      const data = await response.json();
       setEmployees((prevEmployees) =>
         prevEmployees.map((emp) => (emp.id === data.id ? data : emp))
       );
@@ -99,9 +94,18 @@ function App() {
     }
   };
 
-  // --- Hàm xóa nhân viên ---
+  const handleEdit = (employee) => {
+    setEmployeeToEdit(employee);
+    setEmployeeToDelete(null);
+  };
+
+  const handleDelete = (employee) => {
+    setEmployeeToDelete(employee);
+    setEmployeeToEdit(null);
+  };
+
   const confirmDelete = async () => {
-    if (!employeeToDelete) return; // Đảm bảo có nhân viên để xóa
+    if (!employeeToDelete) return;
 
     try {
       const response = await fetch(
@@ -113,26 +117,14 @@ function App() {
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
-      // Cập nhật UI sau khi xóa thành công trên server
       setEmployees((prevEmployees) =>
         prevEmployees.filter((emp) => emp.id !== employeeToDelete.id)
       );
-      setEmployeeToDelete(null); // Đóng hộp thoại xác nhận
+      setEmployeeToDelete(null);
     } catch (e) {
       console.error("Failed to delete employee:", e);
       alert("Không thể xóa nhân viên. Vui lòng thử lại.");
     }
-  };
-
-  // --- Các hàm xử lý UI (không thay đổi nhiều) ---
-  const handleEdit = (employee) => {
-    setEmployeeToEdit(employee);
-    setEmployeeToDelete(null);
-  };
-
-  const handleDelete = (employee) => {
-    setEmployeeToDelete(employee);
-    setEmployeeToEdit(null);
   };
 
   const cancelDelete = () => {
@@ -155,7 +147,6 @@ function App() {
     setSelectedDepartment(event.target.value);
   };
 
-  // --- Logic Lọc và Sắp xếp (sử dụng dữ liệu từ state 'employees') ---
   const processedEmployees = useMemo(() => {
     let currentEmployees = [...employees];
 
@@ -190,7 +181,6 @@ function App() {
     return currentEmployees;
   }, [employees, selectedDepartment, searchTerm, sortOrder]);
 
-  // --- Hiển thị giao diện ---
   if (loading) {
     return (
       <div className="App">

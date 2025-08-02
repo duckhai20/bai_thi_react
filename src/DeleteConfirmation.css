@@ -1,25 +1,25 @@
 .confirmation-overlay {
-  position: fixed; /* Đặt cố định trên màn hình */
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Nền mờ */
+  background-color: rgba(0, 0, 0, 0.5);
   display: flex;
-  justify-content: center; /* Căn giữa theo chiều ngang */
-  align-items: center; /* Căn giữa theo chiều dọc */
-  z-index: 1000; /* Đảm bảo nó nằm trên cùng của các phần tử khác */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
 }
 
 .confirmation-dialog {
   background-color: white;
   padding: 30px;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Đổ bóng nổi bật */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   text-align: center;
   max-width: 400px;
-  width: 90%; /* Chiều rộng tương đối */
-  animation: fadeInScale 0.2s ease-out; /* Hiệu ứng mở nhẹ nhàng */
+  width: 90%;
+  animation: fadeInScale 0.2s ease-out;
 }
 
 .confirmation-dialog p {
@@ -31,7 +31,7 @@
 .confirmation-actions {
   display: flex;
   justify-content: center;
-  gap: 15px; /* Khoảng cách giữa các nút */
+  gap: 15px;
 }
 
 .confirmation-actions button {
@@ -40,11 +40,11 @@
   border-radius: 5px;
   cursor: pointer;
   font-size: 1em;
-  transition: background-color 0.2s ease, transform 0.1s ease; /* Hiệu ứng chuyển động khi tương tác */
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .confirmation-actions .confirm-button {
-  background-color: #dc3545; /* Màu đỏ cho nút xác nhận */
+  background-color: #dc3545;
   color: white;
 }
 
@@ -54,7 +54,7 @@
 }
 
 .confirmation-actions .cancel-button {
-  background-color: #6c757d; /* Màu xám cho nút hủy */
+  background-color: #6c757d;
   color: white;
 }
 
@@ -63,7 +63,6 @@
   transform: translateY(-1px);
 }
 
-/* Hiệu ứng animation cho hộp thoại */
 @keyframes fadeInScale {
   from {
     opacity: 0;

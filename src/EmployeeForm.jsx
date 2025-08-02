@@ -38,25 +38,22 @@ const EmployeeForm = ({
     return re.test(String(email).toLowerCase());
   };
 
-  // Cập nhật hàm validateDate để kiểm tra ngày không lớn hơn ngày hiện tại
   const validateDate = (dateString) => {
     const regex = /^\d{4}-\d{2}-\d{2}$/;
     if (!regex.test(dateString)) return false;
 
     const inputDate = new Date(dateString);
     const today = new Date();
-    // Đặt giờ, phút, giây, mili giây về 0 để chỉ so sánh ngày
     today.setHours(0, 0, 0, 0);
     inputDate.setHours(0, 0, 0, 0);
 
     const [year, month, day] = dateString.split("-").map(Number);
-    // Kiểm tra tính hợp lệ của ngày tháng và không lớn hơn ngày hiện tại
     return (
       inputDate.getFullYear() === year &&
       inputDate.getMonth() + 1 === month &&
       inputDate.getDate() === day &&
       inputDate <= today
-    ); // Thêm điều kiện này
+    );
   };
 
   const handleSubmit = (e) => {
@@ -72,8 +69,6 @@ const EmployeeForm = ({
     if (!startDate.trim()) {
       newErrors.startDate = "Ngày vào làm không được để trống.";
     } else if (!validateDate(startDate)) {
-      // Gọi validateDate riêng để kiểm tra nếu trống thì không cần kiểm tra định dạng
-      // Nếu validateDate trả về false, có thể do định dạng sai hoặc ngày lớn hơn hiện tại
       const inputDate = new Date(startDate);
       const today = new Date();
       today.setHours(0, 0, 0, 0);

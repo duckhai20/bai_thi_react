@@ -2,10 +2,10 @@
   background-color: #f9f9f9;
   padding: 25px;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* Đổ bóng mạnh hơn một chút */
-  margin: 20px auto; /* Căn giữa và có khoảng cách */
-  max-width: 550px; /* Giới hạn chiều rộng form */
-  border: 1px solid #e0e0e0; /* Viền nhẹ */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin: 20px auto;
+  max-width: 550px;
+  border: 1px solid #e0e0e0;
 }
 
 .employee-form-container h2 {
@@ -17,12 +17,12 @@
 }
 
 .employee-form-container .form-group {
-  margin-bottom: 18px; /* Tăng khoảng cách giữa các nhóm form */
+  margin-bottom: 18px;
 }
 
 .employee-form-container label {
   display: block;
-  margin-bottom: 7px; /* Tăng khoảng cách giữa label và input */
+  margin-bottom: 7px;
   font-weight: bold;
   color: #555;
   font-size: 1em;
@@ -31,44 +31,44 @@
 .employee-form-container input[type="text"],
 .employee-form-container input[type="email"],
 .employee-form-container input[type="date"] {
-  width: calc(100% - 20px); /* Đảm bảo padding không làm tràn width */
+  width: calc(100% - 20px);
   padding: 10px;
   border: 1px solid #ccc;
-  border-radius: 5px; /* Bo tròn hơn một chút */
+  border-radius: 5px;
   font-size: 1rem;
-  box-sizing: border-box; /* Tính padding và border vào trong width */
+  box-sizing: border-box;
 }
 
 .employee-form-container input:focus {
   border-color: #007bff;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Hiệu ứng focus rõ ràng hơn */
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
 }
 
 .employee-form-container button[type="submit"],
 .employee-form-container .cancel-button {
   width: 100%;
-  padding: 12px 15px; /* Tăng padding nút */
-  font-size: 1.15rem; /* Tăng kích thước chữ nút */
+  padding: 12px 15px;
+  font-size: 1.15rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease; /* Thêm hiệu ứng transform */
+  transition: background-color 0.2s ease, transform 0.1s ease;
   border-radius: 5px;
   border: none;
 }
 
 .employee-form-container button[type="submit"] {
-  background-color: #28a745; /* Màu xanh lá cây cho submit */
+  background-color: #28a745;
   color: white;
-  margin-bottom: 10px; /* Khoảng cách nếu có nút Hủy */
+  margin-bottom: 10px;
 }
 
 .employee-form-container button[type="submit"]:hover {
   background-color: #218838;
-  transform: translateY(-1px); /* Hiệu ứng nhấn nhẹ */
+  transform: translateY(-1px);
 }
 
 .employee-form-container .cancel-button {
-  background-color: #6c757d; /* Màu xám cho hủy */
+  background-color: #6c757d;
   color: white;
 }
 
@@ -78,8 +78,8 @@
 }
 
 .error-message {
-  color: #dc3545; /* Màu đỏ sẫm cho lỗi */
-  font-size: 0.875em; /* Kích thước chữ lỗi */
+  color: #dc3545;
+  font-size: 0.875em;
   margin-top: 5px;
   margin-bottom: 0;
   font-weight: 500;
