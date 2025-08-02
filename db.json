@@ -1,0 +1,84 @@
+{
+  "employees": [
+    {
+      "id": 1,
+      "fullName": "Nguyễn Văn A",
+      "email": "nguyenvana@example.com",
+      "position": "Kỹ sư phần mềm",
+      "department": "Phát triển sản phẩm",
+      "startDate": "2023-01-15"
+    },
+    {
+      "id": 2,
+      "fullName": "Trần Thị B",
+      "email": "tranb@example.com",
+      "position": "Quản lý dự án",
+      "department": "Quản lý",
+      "startDate": "2022-03-01"
+    },
+    {
+      "id": 3,
+      "fullName": "Lê Văn C",
+      "email": "levanc@example.com",
+      "position": "Thiết kế đồ họa",
+      "department": "Marketing",
+      "startDate": "2023-07-20"
+    },
+    {
+      "id": 4,
+      "fullName": "Phạm Thị D",
+      "email": "phamd@example.com",
+      "position": "Nhân viên kinh doanh",
+      "department": "Kinh doanh",
+      "startDate": "2024-02-10"
+    },
+    {
+      "id": 5,
+      "fullName": "Nguyễn Văn E",
+      "email": "nguyenvane@example.com",
+      "position": "Kỹ sư kiểm thử",
+      "department": "Phát triển sản phẩm",
+      "startDate": "2023-05-01"
+    },
+    {
+      "id": 6,
+      "fullName": "Hoàng Văn F",
+      "email": "hoangf@example.com",
+      "position": "Kiểm toán viên",
+      "department": "Tài chính",
+      "startDate": "2022-11-20"
+    },
+    {
+      "id": 7,
+      "fullName": "Đỗ Thị G",
+      "email": "dothig@example.com",
+      "position": "Trợ lý hành chính",
+      "department": "Hành chính nhân sự",
+      "startDate": "2024-01-05"
+    },
+    {
+      "id": 8,
+      "fullName": "Vũ Đình H",
+      "email": "vudinhh@example.com",
+      "position": "Chuyên viên tư vấn",
+      "department": "Kinh doanh",
+      "startDate": "2023-09-10"
+    },
+    {
+      "id": 9,
+      "fullName": "Trương Thị I",
+      "email": "truongi@example.com",
+      "position": "Phân tích dữ liệu",
+      "department": "Phát triển sản phẩm",
+      "startDate": "2022-08-01"
+    },
+    {
+      "id": 10,
+      "fullName": "Bùi Văn K",
+      "email": "buivank@example.com",
+      "position": "Giám đốc Marketing",
+      "department": "Marketing",
+      "startDate": "2021-06-25"
+    }
+  ]
+}

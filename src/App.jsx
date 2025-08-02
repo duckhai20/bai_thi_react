@@ -1,60 +1,11 @@
-import { useState, useMemo } from "react";
-import "./App.css"; // File CSS tổng thể cho ứng dụng
-import EmployeeList from "./EmployeeList"; // Component hiển thị danh sách
-import EmployeeForm from "./EmployeeForm"; // Component form thêm/sửa nhân viên
-import DeleteConfirmation from "./DeleteConfirmation"; // Component hộp thoại xác nhận xóa
+import { useState, useEffect, useMemo } from "react"; // Import useEffect
+import "./App.css";
+import EmployeeList from "./EmployeeList";
+import EmployeeForm from "./EmployeeForm";
+import DeleteConfirmation from "./DeleteConfirmation";
 
-// Dữ liệu nhân sự mẫu ban đầu
-const initialEmployees = [
-  {
-    id: 1,
-    fullName: "Nguyễn Văn A",
-    email: "nguyenvana@example.com",
-    position: "Kỹ sư phần mềm",
-    department: "Phát triển sản phẩm",
-    startDate: "2023-01-15",
-  },
-  {
-    id: 2,
-    fullName: "Trần Thị B",
-    email: "tranb@example.com",
-    position: "Quản lý dự án",
-    department: "Quản lý",
-    startDate: "2022-03-01",
-  },
-  {
-    id: 3,
-    fullName: "Lê Văn C",
-    email: "levanc@example.com",
-    position: "Thiết kế đồ họa",
-    department: "Marketing",
-    startDate: "2023-07-20",
-  },
-  {
-    id: 4,
-    fullName: "Phạm Thị D",
-    email: "phamd@example.com",
-    position: "Nhân viên kinh doanh",
-    department: "Kinh doanh",
-    startDate: "2024-02-10",
-  },
-  {
-    id: 5,
-    fullName: "Nguyễn Văn E",
-    email: "nguyenvane@example.com",
-    position: "Kỹ sư kiểm thử",
-    department: "Phát triển sản phẩm",
-    startDate: "2023-05-01",
-  },
-  {
-    id: 6,
-    fullName: "Hoàng Văn F",
-    email: "hoangf@example.com",
-    position: "Kiểm toán viên",
-    department: "Tài chính", // Thêm phòng ban mới
-    startDate: "2022-11-20",
-  },
-];
+// Định nghĩa base URL của Mock API
+const API_BASE_URL = "http://localhost:3001";
 
 // Danh sách phòng ban tĩnh (cố định)
 const staticDepartments = [
@@ -64,84 +15,156 @@ const staticDepartments = [
   "Marketing",
   "Kinh doanh",
   "Tài chính",
-  "Hành chính nhân sự", // Thêm các phòng ban khác nếu cần
+  "Hành chính nhân sự",
 ];
 
 function App() {
-  const [employees, setEmployees] = useState(initialEmployees);
+  const [employees, setEmployees] = useState([]); // Bắt đầu với mảng rỗng
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [employeeToEdit, setEmployeeToEdit] = useState(null);
   const [employeeToDelete, setEmployeeToDelete] = useState(null);
-  // State cho chuỗi tìm kiếm
   const [searchTerm, setSearchTerm] = useState("");
-  // State cho thứ tự sắp xếp: 'asc' (tăng dần), 'desc' (giảm dần), '' (không sắp xếp)
-  const [sortOrder, setSortOrder] = useState(""); // Mặc định không sắp xếp
+  const [sortOrder, setSortOrder] = useState("");
+  const [loading, setLoading] = useState(true); // State để theo dõi trạng thái tải dữ liệu
+  const [error, setError] = useState(null); // State để theo dõi lỗi API
 
-  // Hàm để thêm nhân viên mới
-  const handleAddEmployee = (employeeData) => {
-    const maxId =
-      employees.length > 0 ? Math.max(...employees.map((emp) => emp.id)) : 0;
-    const newId = maxId + 1;
-    const newEmployee = { id: newId, ...employeeData };
-    setEmployees((prevEmployees) => [...prevEmployees, newEmployee]);
-  };
+  // --- useEffect để tải dữ liệu khi component được mount ---
+  useEffect(() => {
+    const fetchEmployees = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await fetch(`${API_BASE_URL}/employees`);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setEmployees(data);
+      } catch (e) {
+        console.error("Failed to fetch employees:", e);
+        setError("Không thể tải dữ liệu nhân viên. Vui lòng thử lại sau.");
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  // Hàm để cập nhật thông tin nhân viên hiện có
-  const handleUpdateEmployee = (updatedEmployee) => {
-    setEmployees((prevEmployees) =>
-      prevEmployees.map((emp) =>
-        emp.id === updatedEmployee.id ? updatedEmployee : emp
-      )
-    );
-    setEmployeeToEdit(null);
-  };
+    fetchEmployees();
+  }, []); // Mảng rỗng đảm bảo chỉ chạy một lần khi component mount
 
-  // Hàm được gọi khi nhấn nút "Sửa"
-  const handleEdit = (employee) => {
-    setEmployeeToEdit(employee);
-    setEmployeeToDelete(null); // Đảm bảo không có hộp thoại xóa nào đang mở
-  };
-
-  // Hàm được gọi khi nhấn nút "Xóa"
-  const handleDelete = (employee) => {
-    setEmployeeToDelete(employee);
-    setEmployeeToEdit(null); // Đảm bảo không ở chế độ chỉnh sửa khi xóa
-  };
-
-  // Hàm xác nhận xóa
-  const confirmDelete = () => {
-    if (employeeToDelete) {
-      setEmployees((prevEmployees) =>
-        prevEmployees.filter((emp) => emp.id !== employeeToDelete.id)
-      );
-      setEmployeeToDelete(null);
+  // --- Hàm thêm nhân viên ---
+  const handleAddEmployee = async (employeeData) => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/employees`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(employeeData), // Gửi dữ liệu nhân viên (JSON Server sẽ tự tạo ID)
+      });
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const newEmployee = await response.json();
+      setEmployees((prevEmployees) => [...prevEmployees, newEmployee]);
+    } catch (e) {
+      console.error("Failed to add employee:", e);
+      alert("Không thể thêm nhân viên. Vui lòng kiểm tra lại thông tin.");
     }
   };
 
-  // Hàm hủy xóa
+  // --- Hàm cập nhật nhân viên ---
+  const handleUpdateEmployee = async (updatedEmployee) => {
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/employees/${updatedEmployee.id}`,
+        {
+          method: "PUT", // Hoặc PATCH nếu bạn chỉ muốn cập nhật một phần
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(updatedEmployee),
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      const data = await response.json(); // Data trả về là nhân viên đã cập nhật
+      setEmployees((prevEmployees) =>
+        prevEmployees.map((emp) => (emp.id === data.id ? data : emp))
+      );
+      setEmployeeToEdit(null);
+    } catch (e) {
+      console.error("Failed to update employee:", e);
+      alert("Không thể cập nhật nhân viên. Vui lòng thử lại.");
+    }
+  };
+
+  // --- Hàm xóa nhân viên ---
+  const confirmDelete = async () => {
+    if (!employeeToDelete) return; // Đảm bảo có nhân viên để xóa
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/employees/${employeeToDelete.id}`,
+        {
+          method: "DELETE",
+        }
+      );
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      // Cập nhật UI sau khi xóa thành công trên server
+      setEmployees((prevEmployees) =>
+        prevEmployees.filter((emp) => emp.id !== employeeToDelete.id)
+      );
+      setEmployeeToDelete(null); // Đóng hộp thoại xác nhận
+    } catch (e) {
+      console.error("Failed to delete employee:", e);
+      alert("Không thể xóa nhân viên. Vui lòng thử lại.");
+    }
+  };
+
+  // --- Các hàm xử lý UI (không thay đổi nhiều) ---
+  const handleEdit = (employee) => {
+    setEmployeeToEdit(employee);
+    setEmployeeToDelete(null);
+  };
+
+  const handleDelete = (employee) => {
+    setEmployeeToDelete(employee);
+    setEmployeeToEdit(null);
+  };
+
   const cancelDelete = () => {
     setEmployeeToDelete(null);
   };
 
-  // Hàm hủy chỉnh sửa
   const handleCancelEdit = () => {
     setEmployeeToEdit(null);
   };
 
-  // --- Logic Tìm kiếm và Sắp xếp ---
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
 
-  // Lọc và sắp xếp danh sách nhân viên
+  const handleSortChange = (order) => {
+    setSortOrder(order);
+  };
+
+  const handleDepartmentChange = (event) => {
+    setSelectedDepartment(event.target.value);
+  };
+
+  // --- Logic Lọc và Sắp xếp (sử dụng dữ liệu từ state 'employees') ---
   const processedEmployees = useMemo(() => {
-    let currentEmployees = [...employees]; // Tạo bản sao để tránh thay đổi trực tiếp state
+    let currentEmployees = [...employees];
 
-    // 1. Lọc theo phòng ban
     if (selectedDepartment !== "" && selectedDepartment !== "Tất cả") {
       currentEmployees = currentEmployees.filter(
         (employee) => employee.department === selectedDepartment
       );
     }
 
-    // 2. Tìm kiếm theo tên hoặc email
     if (searchTerm.trim() !== "") {
       const lowerCaseSearchTerm = searchTerm.trim().toLowerCase();
       currentEmployees = currentEmployees.filter(
@@ -151,38 +174,42 @@ function App() {
       );
     }
 
-    // 3. Sắp xếp theo ngày vào làm
     if (sortOrder !== "") {
       currentEmployees.sort((a, b) => {
         const dateA = new Date(a.startDate);
         const dateB = new Date(b.startDate);
 
         if (sortOrder === "asc") {
-          return dateA.getTime() - dateB.getTime(); // Tăng dần
+          return dateA.getTime() - dateB.getTime();
         } else {
-          // sortOrder === 'desc'
-          return dateB.getTime() - dateA.getTime(); // Giảm dần
+          return dateB.getTime() - dateA.getTime();
         }
       });
     }
 
     return currentEmployees;
-  }, [employees, selectedDepartment, searchTerm, sortOrder]); // Dependencies
+  }, [employees, selectedDepartment, searchTerm, sortOrder]);
 
-  // Hàm xử lý thay đổi ô tìm kiếm
-  const handleSearchChange = (event) => {
-    setSearchTerm(event.target.value);
-  };
+  // --- Hiển thị giao diện ---
+  if (loading) {
+    return (
+      <div className="App">
+        <h1>Đang tải dữ liệu nhân viên...</h1>
+      </div>
+    );
+  }
 
-  // Hàm xử lý thay đổi thứ tự sắp xếp
-  const handleSortChange = (order) => {
-    setSortOrder(order);
-  };
-
-  // Hàm xử lý thay đổi dropdown phòng ban tĩnh
-  const handleDepartmentChange = (event) => {
-    setSelectedDepartment(event.target.value);
-  };
+  if (error) {
+    return (
+      <div className="App error-message-container">
+        <h2>Lỗi: {error}</h2>
+        <p>
+          Vui lòng kiểm tra kết nối tới Mock API (chắc chắn `json-server` đang
+          chạy trên cổng 3001).
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="App">
@@ -197,9 +224,7 @@ function App() {
 
       <hr className="divider" />
 
-      {/* Control Panel cho tìm kiếm, lọc, sắp xếp */}
       <div className="control-panel">
-        {/* Tìm kiếm */}
         <div className="search-filter-group">
           <label htmlFor="search-input">Tìm kiếm:</label>
           <input
@@ -211,7 +236,6 @@ function App() {
           />
         </div>
 
-        {/* Lọc theo phòng ban tĩnh */}
         <div className="search-filter-group">
           <label htmlFor="department-select">Phòng ban:</label>
           <select
@@ -227,7 +251,6 @@ function App() {
           </select>
         </div>
 
-        {/* Sắp xếp */}
         <div className="sort-group">
           <label>Sắp xếp theo Ngày vào làm:</label>
           <button
@@ -242,7 +265,7 @@ function App() {
           >
             Giảm dần
           </button>
-          {sortOrder !== "" && ( // Nút "Clear" chỉ hiện khi đang sắp xếp
+          {sortOrder !== "" && (
             <button
               className="sort-button clear-sort"
               onClick={() => handleSortChange("")}
