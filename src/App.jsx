@@ -5,7 +5,7 @@ import EmployeeForm from "./EmployeeForm";
 import DeleteConfirmation from "./DeleteConfirmation";
 
 const API_BASE_URL = "http://localhost:3001";
-
+// const API_BASE_URL = "https://6884c146745306380a3945ed.mockapi.io/api/v1";
 const staticDepartments = [
   "Tất cả",
   "Phát triển sản phẩm",
